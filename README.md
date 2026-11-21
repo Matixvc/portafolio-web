@@ -1,139 +1,297 @@
 <p align="center">
-  <a href="https://matixvc.github.io/portafolio-web/"><img src="https://img.shields.io/badge/Visit_My_Portfolio-20D58F?style=for-the-badge&amp;logo=githubpages&amp;logoColor=0B1015" alt="Visit My Portfolio" height="40"></a><br>
-  <a href="https://matixvc.github.io/portafolio-web/">https://matixvc.github.io/portafolio-web/</a>
+  <a href="https://matixvc.github.io/portafolio-web/">
+    <img src="assets/brand/mv-spatial.svg" width="100" alt="MV Spatial Logo">
+  </a>
 </p>
-<p align="center"><img src="assets/brand/mv-spatial.svg" width="84" alt="MV Spatial logo"></p>
-<h1 align="center">MV Spatial · Matías Villalobos</h1>
-<p align="center"><strong>Unity Developer | XR / VR Developer</strong></p>
-<p align="center">Personal and academic projects in Unity, gameplay and interactive 3D, with a focus on XR exploration.</p>
-<p align="center"><a href="README.md" lang="en">English</a> · <a href="README.es.md" lang="es">Spanish</a></p>
-<p align="center"><img alt="HTML5" src="https://img.shields.io/badge/HTML5-static-E34F26"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E"> <img alt="Tailwind CSS 3" src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4"></p>
 
-## About
+<h1 align="center">MV Spatial</h1>
 
-My personal portfolio presents personal and academic projects in game development, Unity, C#, interactive 3D and XR. It brings together project summaries, source repositories, bilingual CV downloads and professional contact details.
+<p align="center">
+  <strong>Matías Villalobos</strong><br>
+  Unity Developer | XR / VR Developer
+</p>
 
-The local `main` branch points to `6694014` and includes the portfolio through phase 9.4, including phases 9.4B, 9.4C and 9.4D.1. Phase 9.5 is implemented and verified locally as uncommitted changes on `feature/portfolio-consolidation`; it is not on `main`.
+<p align="center">
+  A professional portfolio focused on game development, interactive 3D, and immersive technologies.
+</p>
 
-`main` is the stable branch and the configured GitHub Pages source is `main` → `/ (root)`. The portfolio URL is [matixvc.github.io/portafolio-web](https://matixvc.github.io/portafolio-web/). During phase 9.4.0, commit `dd271b3` was verified locally across `main`, `feature/portfolio-consolidation` and their local remote-tracking references; the live remote commit and deployed page were not independently revalidated because network access was unavailable. Evidence and limitations: [PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+<p align="center">
+  <a href="https://matixvc.github.io/portafolio-web/">
+    <img src="https://img.shields.io/badge/Explore_Portfolio-20D58F?style=for-the-badge&logo=githubpages&logoColor=white" alt="Explore Portfolio">
+  </a>
+</p>
 
-## Features
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.es.md">Español</a>
+</p>
 
-- Responsive layouts for mobile, tablet and desktop.
-- Light, Dark and System themes; System is the default. Explicit preferences persist when browser storage is available.
-- MV Spatial SVG identity and a favicon that follows the system color scheme.
-- Five semantic sections in this order: Home → Projects → About → Technologies → Contact. The academic timeline is part of About, with `#formacion` retained as a compatible anchor.
-- Keyboard navigation, visible focus, a mobile menu, four project dialogs and reduced-motion support.
-- Project Showcase cards with larger conceptual SVG covers, clearer status labels, subtle hover/focus feedback and repository links where available. The existing four project dialogs remain accessible.
-- Separate Spanish and English CV downloads.
-- Web3Forms contact integration, field validation, duplicate submission prevention, email copying and email fallback. On small screens the email and copy button use separate rows, while the back-to-top control moves to the right and accounts for the bottom safe area.
-- Static site prepared for GitHub Pages, with compiled CSS and the icon sprite committed to Git.
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white" alt="Three.js">
+</p>
 
-Real contact delivery is not tested during consolidation; no form submissions are authorized for QA.
+---
 
-## Projects and professional scope
+## Overview
 
-| Project | Current scope | Source |
-| --- | --- | --- |
-| PhysicsVR Prototype | Unity/C# physical interaction prototype in development, intended for future VR integration. **Not yet functional with a VR headset.** | [Repository](https://github.com/Matixvc/PhysicsVR_Prototype) |
-| Basura Fighters | Browser recycling roguelike with JavaScript and Canvas 2D. | [Repository](https://github.com/Matixvc/Trash-Roguelike) · [Demo](https://trash-rogelike.netlify.app) |
-| NexusDay (App Mobile) | Mobile project built with React Native and Expo. | [Repository](https://github.com/Matixvc/App-Mobile) |
-| Jefferson Motel | 3D recreation in progress with Blender. It has no public repository or demo; possible future Unity integration is not a completed feature. | Not public |
+**MV Spatial** is my personal and professional portfolio, designed to showcase my projects, technical skills, and creative work in **Unity, C#, game development, interactive 3D, and XR/VR**.
 
-The academic XR collaboration under NDA is separate from PhysicsVR. Its public description is limited to functional testing on Meta Quest 3 and issue reporting. Project illustrations currently use SVG mockups; real screenshots and media remain planned.
+The website brings together projects developed across different technologies, from gameplay prototypes and mobile applications to 3D environments and interactive web experiences.
 
-## Technologies
+Its design reflects my approach to development: combining technical implementation, visual identity, usability, and experimentation.
 
-**Website:** static HTML, vanilla JavaScript and Tailwind CSS 3. Font Awesome supplies SVG sources for a local icon sprite. npm dependencies are development tools; the site requires no frontend framework or runtime npm bundle. Contact submission uses Web3Forms.
+The portfolio is available online through **GitHub Pages**.
 
-**Professional profile:** Unity and C# are the main focus, alongside gameplay, physical interaction, 3D and XR exploration. Unreal Engine, Python, Git/GitHub, Blender and Photoshop appear as complementary tools. They are not website dependencies. Expo, React Native and TypeScript belong to NexusDay.
+**Live website:** https://matixvc.github.io/portafolio-web/
 
-The Technologies section groups this scope into four panels: core technologies; 3D engines and tools; development tools; and complementary development. XR/VR is described as a focus, including the academic Meta Quest 3 testing collaboration under NDA, not as a completed PhysicsVR headset feature.
+## Portfolio Features
 
-A compact **AI-Assisted Development** block describes ChatGPT for development, programming, analysis and planning; Gemini for everyday productivity, research and creative support; and Claude for complementary technical and creative tasks. The author evaluates and verifies results before using them in projects.
+The website was designed to provide a responsive, accessible, and visually consistent experience across desktop and mobile devices.
 
-## Project structure
+### Main Features
+
+- **Responsive interface:** Adapted for desktop, tablet, and mobile screens.
+- **Appearance settings:** Light, Dark, and System themes, with saved preferences.
+- **Project Showcase:** Selected projects with descriptions, development status, and repository links.
+- **Interactive 3D identity:** HexaSigil, a custom Three.js experience integrated into the Hero section.
+- **Accessible interactions:** Keyboard navigation, visible focus states, and reduced-motion support.
+- **Professional information:** Technical skills, development tools, academic background, and professional profile.
+- **Bilingual CV:** Downloadable résumés in Spanish and English.
+- **Contact options:** Contact form, email, GitHub, and LinkedIn.
+
+## HexaSigil — Interactive 3D Experience
+
+**HexaSigil** is a custom interactive 3D representation of the MV Spatial visual identity.
+
+Integrated into the portfolio's Hero section, it combines a geometric design with real-time rendering, lighting, and camera interaction.
+
+### Technical Features
+
+- Optimized GLB model with PBR materials.
+- Real-time rendering using **Three.js 0.180.0**.
+- Studio-style lighting and environment reflections.
+- Automatic rotation at `0.20 rad/s`.
+- Manual rotation through mouse and touch interaction.
+- Inertia-based movement after dragging.
+- Smooth transition back to automatic rotation.
+- Mouse-wheel and pinch-to-zoom support.
+- Camera reset control.
+- Respect for `prefers-reduced-motion`.
+- Lazy loading and a static SVG fallback when 3D rendering is unavailable.
+- Rendering and resource management designed to avoid unnecessary work.
+
+HexaSigil is part of the portfolio's identity, rather than a separate application.
+
+## Featured Projects
+
+The portfolio highlights a selection of personal and academic projects across game development, interactive systems, and digital content creation.
+
+| Project | Description | Technologies | Links |
+| --- | --- | --- | --- |
+| **PhysicsVR Prototype** | Physics-based interaction prototype currently in development, with future VR integration planned. It is not yet functional with a VR headset. | Unity, C# | [Repository](https://github.com/Matixvc/PhysicsVR_Prototype) |
+| **Basura Fighters** | Browser-based recycling roguelike featuring gameplay systems developed with JavaScript and Canvas 2D. | JavaScript, Canvas 2D | [Repository](https://github.com/Matixvc/Trash-Roguelike) · [Live Demo](https://trash-rogelike.netlify.app) |
+| **NexusDay** | Mobile application focused on personal organization and everyday productivity. | React Native, Expo | [Repository](https://github.com/Matixvc/App-Mobile) |
+| **Jefferson Motel** | A 3D environment recreation developed in Blender, focusing on modeling, materials, and scene composition. | Blender | Work in progress |
+
+Projects are presented according to their actual development status. Planned features and future integrations are not represented as completed functionality.
+
+### Additional XR Experience
+
+Academic XR collaboration involving functional testing on **Meta Quest 3**, usability observations, and issue reporting.
+
+Project-specific details and assets are excluded from public documentation due to confidentiality restrictions.
+
+## Technology Stack
+
+### Website Development
+
+| Technology | Role |
+| --- | --- |
+| **HTML5** | Semantic structure and content |
+| **CSS3** | Custom styling and responsive layouts |
+| **Tailwind CSS 3** | Utility-based styling and design consistency |
+| **JavaScript** | Interactive components and website functionality |
+| **Three.js** | Real-time 3D rendering and HexaSigil interactions |
+| **GLTF / GLB** | Optimized 3D asset delivery |
+| **Web3Forms** | Contact form integration |
+| **GitHub Pages** | Static website hosting |
+
+The website uses a static architecture without a frontend framework.
+
+### Development Tools and Skills
+
+My main development focus includes:
+
+- **Game Development:** Unity, C#, gameplay systems, and prototyping.
+- **XR / VR:** Immersive interaction concepts, testing, and experimentation.
+- **3D Development:** Blender, modeling, materials, and environment creation.
+- **Additional Engines:** Unreal Engine.
+- **Programming and Tools:** Python, Git, GitHub, and Visual Studio Code.
+- **Mobile Development:** React Native and Expo.
+- **Visual Tools:** Photoshop and complementary design workflows.
+
+These technologies represent different areas of my work and are not all dependencies of this website.
+
+## Project Architecture
+
+The portfolio follows a lightweight static architecture using HTML, CSS, and JavaScript.
 
 ```text
 portafolio-web/
 ├── index.html
-├── js/                     # main.js: interactions; theme.js: theme preferences
-├── src/                    # input.css and historical CV/OG/icon templates
-├── scripts/                # Icon generation, rendering and URL updates
+├── js/
+│   ├── main.js
+│   ├── theme.js
+│   ├── hexasigil-loader.js
+│   └── hexasigil-preview.js
+├── src/
+│   └── input.css
+├── dist/
+│   └── styles.css
 ├── assets/
-│   ├── brand/              # MV Spatial SVGs, favicon and references/
-│   ├── icons.svg           # Generated sprite
-│   ├── Matias_Villalobos_CV_Unity_XR_ES.pdf
-│   └── Matias_Villalobos_CV_Unity_XR_EN.pdf
-├── dist/styles.css         # Generated CSS
-├── docs/PROJECT_STATUS.md
-├── AGENTS.md
-├── README.md / README.es.md
-├── package.json / package-lock.json
-├── tailwind.config.js
-└── site.webmanifest / robots.txt / sitemap.xml
+│   ├── brand/
+│   ├── models/
+│   │   └── mv-hexasigil-web.glb
+│   ├── vendor/
+│   │   └── three/
+│   └── icons.svg
+├── scripts/
+│   ├── build-three.mjs
+│   └── build-icons.mjs
+├── docs/
+│   └── PROJECT_STATUS.md
+├── README.md
+├── README.es.md
+├── package.json
+├── package-lock.json
+└── tailwind.config.js
 ```
 
-## Local development
+### Architecture Highlights
 
-Requires Node.js and npm. Clone the stable version from `main`:
+- Static website optimized for GitHub Pages.
+- Modular JavaScript for interface behavior and 3D rendering.
+- Tailwind CSS compiled into versioned production assets.
+- Local Three.js modules without a runtime CDN dependency.
+- Lazy loading of the HexaSigil experience.
+- Separate brand, model, and generated asset directories.
 
-```sh
-git clone --branch main https://github.com/Matixvc/portafolio-web.git
+## Local Development
+
+### Requirements
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Matixvc/portafolio-web.git
 cd portafolio-web
+```
+
+Install dependencies:
+
+```bash
 npm ci
+```
+
+Generate production assets:
+
+```bash
 npm run build
+```
+
+Start a local server:
+
+```bash
 npm run serve
 ```
 
-The stable version lives on `main`; the local phase 9.5 changes are on `feature/portfolio-consolidation` pending commit and publication. See [PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for integration evidence. `npm ci` installs locked versions. `npm run serve` uses `npx --yes serve .` and may download the server; use the URL printed in the terminal, normally `http://localhost:3000`. Stop with Ctrl+C. Use `npm.cmd` if PowerShell blocks `npm.ps1`.
+Open the URL displayed in the terminal.
 
-| Command | Purpose |
+### Available Commands
+
+| Command | Description |
 | --- | --- |
-| `npm run build` | Regenerate the icon sprite and minified CSS. |
-| `npm run watch` | Recompile CSS while editing `src/input.css`. |
-| `npm run icons` | Regenerate only `assets/icons.svg` from `scripts/build-icons.mjs`. |
-| `npm run serve` | Serve the project locally. |
-| `npm run set-url -- --dry https://example.com` | Preview metadata URL changes; remove `--dry` only for an intentional domain change. |
-| `npm run og` | Render existing OG artwork through Microsoft Edge; overwrites generated resources. |
-| `npm run cv` | Export historical `src/cv.html` to `assets/cv-matias-villalobos.pdf` through Edge. Does **not** update current ES/EN PDFs. |
+| `npm run build` | Generate local Three.js assets, SVG icons, and production CSS |
+| `npm run watch` | Watch Tailwind CSS source changes |
+| `npm run icons` | Regenerate the SVG icon sprite |
+| `npm run serve` | Start a local static server |
+| `npm run set-url` | Update website URL references |
+| `npm run og` | Generate Open Graph artwork |
+| `npm run cv` | Export the legacy CV template |
 
-Edit CSS/icon sources and regenerate outputs. Do not manually edit `dist/styles.css` or `assets/icons.svg`. Run OG/CV exports only within an approved resource update.
+Generated files should be rebuilt from their source files instead of modified manually.
 
-Basic checks: `node --check js/main.js`, `node --check js/theme.js`, `node --check tailwind.config.js`, `git diff --check`. There is no configured `npm test` or lint script. Browser QA should cover themes, reload/persistence, keyboard controls, menus, dialogs, CV links and responsive widths 390/768/1440. Do not submit the contact form without authorization.
+## Accessibility and Performance
 
-## Git and publication
+The portfolio includes several considerations intended to improve usability and performance:
 
-- **Configured Pages branch:** `main`, with `/ (root)` and HTTPS recorded from the previously verified deployment. Keep Pages settings intact.
-- **Stable branch:** local `main` at `6694014`, with the portfolio implementation through phase 9.4. The preceding `dd271b3` is the historical baseline checked during phase 9.4.0. The live remote and deployed page were not revalidated for this review.
-- **Development workflow:** temporary `feature/*` branches from `main`; no permanent `develop`. Preserve `feature/portfolio-consolidation` and existing branches/history.
-- Review diffs and staging, create focused commits, and version generated CSS/icons with their sources.
-- Pushes to `main` trigger the Pages build and publication. Require explicit authorization before pushing; verify Pages/Actions triggers before pushing a feature branch.
-- **Recorded hosting:** Deploy from a branch → `main` → `/ (root)`. This configuration was confirmed in an earlier phase but was not revalidated during phase 9.4.0; no configuration change is part of this phase.
+- Responsive layouts and mobile-friendly navigation.
+- Keyboard-accessible controls and visible focus states.
+- Theme preferences with System mode support.
+- Reduced-motion compatibility.
+- Lazy-loaded 3D assets.
+- Static SVG fallback for the HexaSigil viewer.
+- Visibility-aware rendering.
+- WebGL resource cleanup.
+- Locally hosted 3D runtime dependencies.
 
-GitHub is the primary backup after verifying the remote commit. Use temporary recovery resources only when necessary. Existing permanent backups, recovery references and stash require explicit approval before removal.
+Browser compatibility, physical-device performance, and accessibility remain areas for continuous validation and improvement.
 
-## MV Spatial identity
+## AI-Assisted Development
 
-The approved mark combines an upper M, lower V and open hexagonal geometry. Reusable resources in [`assets/brand/`](assets/brand/): `mv-spatial.svg`, `mv-spatial-dark.svg`, `mv-spatial-light.svg`, `mv-spatial-monochrome.svg`, `favicon.svg`; original images are in `references/`.
+AI tools are used as complementary resources for development, debugging, documentation, research, and technical planning.
 
-Principal/dark emerald: `#20D58F`; light variant: `#07844F`; monochrome: `currentColor`. The header selects the effective theme variant. The Spatial Instrument Panel design system uses semantic light/dark tokens in `src/input.css`; project illustrations preserve their own colors.
+My workflow includes tools such as **ChatGPT, Gemini, and Claude**.
 
-## Status and roadmap
+AI-generated suggestions are reviewed, adapted, and verified before being incorporated into my projects. Technical decisions, implementation, and final validation remain part of my development process.
 
-Phases 9.4B (four grouped technology panels), 9.4C (section order and academic timeline in About) and 9.4D.1 (Jefferson Motel, back-to-top and contact corrections) are in local `main` at `6694014`. Phase 9.5 (Project Showcase and the AI workflow block) is implemented and verified locally on `feature/portfolio-consolidation`, but has not been committed or published. The live deployment was not revalidated for this review. Evidence and limitations: [PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
+## Development and Future Improvements
 
-Planned after publication preparation:
+MV Spatial is a published portfolio that can continue evolving as new projects and technical experiences become available.
 
-- Phase 9.6: quality, accessibility and performance.
-- Phase 9.7: interactive experiences.
+Potential improvements include:
 
-These remaining phases describe planned work, not completed functionality.
+- Expanded technical case studies.
+- Real screenshots and videos from completed projects.
+- Additional interactive 3D experiences.
+- Performance and accessibility refinements.
+- Broader cross-browser testing.
+- An English-language version of the website.
 
-Real project screenshots and videos remain pending until available and cleared for publication; no gallery was added in phase 9.5. Existing ES/EN PDFs are preserved. Their PhysicsVR description needs a separately approved correction. They also mention 40 Days of Light, whose scope and evidence must be prepared before adding it to the website. Additional contact protection, broader browser/accessibility testing, an English website and case studies remain pending.
+Implementation notes and technical verification records are maintained in [PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ## Contact
 
-[Portfolio](https://matixvc.github.io/portafolio-web/) · [GitHub](https://github.com/Matixvc) · [LinkedIn](https://www.linkedin.com/in/matias-vc-dev) · [Email](mailto:Matias.villalobos.dev@gmail.com)
+I am interested in opportunities involving **Unity development, gameplay programming, interactive 3D, and XR/VR technologies**, including junior roles and professional internships.
 
-[CV · Spanish](assets/Matias_Villalobos_CV_Unity_XR_ES.pdf) · [CV · English](assets/Matias_Villalobos_CV_Unity_XR_EN.pdf)
+<p align="center">
+  <a href="https://matixvc.github.io/portafolio-web/">Portfolio</a> ·
+  <a href="https://github.com/Matixvc">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/matias-vc-dev">LinkedIn</a> ·
+  <a href="mailto:Matias.villalobos.dev@gmail.com">Email</a>
+</p>
+
+<p align="center">
+  <a href="assets/Matias_Villalobos_CV_Unity_XR_ES.pdf">Spanish CV</a> ·
+  <a href="assets/Matias_Villalobos_CV_Unity_XR_EN.pdf">English CV</a>
+</p>
+
+---
+
+<p align="center">
+  <strong>MV Spatial</strong><br>
+  Interactive Experiences · Game Development · XR / VR
+</p>
+
+<p align="center">
+  <sub>© 2026 Matías Villalobos. All rights reserved.</sub>
+</p>
