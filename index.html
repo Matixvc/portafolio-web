@@ -42,6 +42,9 @@
 
     <!-- CSS compilado con Tailwind CLI (npm run build). Sin CDN, sin FOUC. -->
     <link rel="stylesheet" href="dist/styles.css">
+    <script type="importmap">
+        {"imports":{"three":"./assets/vendor/three/build/three.module.js","three/addons/":"./assets/vendor/three/examples/jsm/"}}
+    </script>
 
     <!-- Fuentes: solo los pesos usados (Inter 400/500/600/700 + Space Grotesk 700).
          light (300) no se usa y extrabold (800) solo en 2 nodos -> se sirve 700.
@@ -212,19 +215,27 @@
                     </p>
                 </div>
 
-                <div class="hero-visual" aria-hidden="true">
-                    <div class="instrument-frame">
-                        <span class="instrument-corner instrument-corner-a"></span>
-                        <span class="instrument-corner instrument-corner-b"></span>
-                        <span class="instrument-orbit instrument-orbit-a"></span>
-                        <span class="instrument-orbit instrument-orbit-b"></span>
-                        <div class="instrument-core">
-                            <img class="instrument-brand-dark" src="assets/brand/mv-spatial-dark.svg" alt="" width="148" height="164">
-                            <img class="instrument-brand-light" src="assets/brand/mv-spatial-light.svg" alt="" width="148" height="164">
+                <div class="hero-visual hexasigil-panel" aria-label="HexaSigil 3D interactivo">
+                    <p class="hexasigil-label">MV SPATIAL <span>HexaSigil / 3D</span></p>
+                    <div id="viewer" class="hexasigil-stage" aria-label="Vista del logo HexaSigil">
+                        <div id="fallback" class="hexasigil-fallback">
+                            <img class="instrument-brand-dark" src="assets/brand/mv-spatial-dark.svg" alt="Logo MV Spatial" width="148" height="164">
+                            <img class="instrument-brand-light" src="assets/brand/mv-spatial-light.svg" alt="Logo MV Spatial" width="148" height="164">
                         </div>
-                        <p class="instrument-label font-mono">MV SPATIAL<br><span>INTERACTION SYSTEM</span></p>
-                        <p class="instrument-coordinates font-mono">33.4489° S<br>70.6693° W</p>
                     </div>
+                    <div class="hexasigil-controls" role="group" aria-label="Controles de HexaSigil">
+                        <button id="zoom-in" class="hexasigil-mobile-control" type="button" disabled aria-label="Acercar HexaSigil" title="Acercar">
+                            <svg class="hexasigil-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                        </button>
+                        <button id="zoom-out" class="hexasigil-mobile-control" type="button" disabled aria-label="Alejar HexaSigil" title="Alejar">
+                            <svg class="hexasigil-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+                        </button>
+                        <button id="reset" type="button" disabled aria-label="Restablecer orientación y encuadre" title="Restablecer vista">
+                            <svg class="hexasigil-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.64 6.36M3 4v7h7"/></svg>
+                        </button>
+                    </div>
+                    <p id="status" class="hexasigil-status" role="status">Logo estático · Preparando vista 3D.</p>
+                    <p class="hexasigil-hint">Arrastra para girar · Rueda o pellizca para zoom · Desliza verticalmente para recorrer.</p>
                 </div>
             </div>
         </div>
@@ -840,5 +851,6 @@
     </div>
 
     <script src="js/main.js" defer></script>
+    <script type="module" src="js/hexasigil-loader.js"></script>
 </body>
 </html>

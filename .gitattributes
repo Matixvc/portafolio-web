@@ -8,3 +8,7 @@
 *.ico binary
 *.woff binary
 *.woff2 binary
+*.glb binary
+
+# Conserva sin normalizar el whitespace original del runtime vendorizado.
+assets/vendor/three/** -whitespace

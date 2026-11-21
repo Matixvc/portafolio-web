@@ -1261,3 +1261,58 @@ de aprobación visual. No publicada.
 - No se presentaron mockups como capturas reales.
 - No se afirmó que PhysicsVR funcione con visor VR.
 - No se incluyeron materiales NDA.
+## Fase 10 / Etapa 2 — Prototipo aislado HexaSigil — 2026-11-21
+
+- Rama `feature/hexasigil-3d`, creada desde `main` en `70f64a4`. Sin commit, push ni integración en el Hero.
+- Página local `hexasigil-preview.html`, CSS y módulo propios. Dependencia exacta `three@0.180.0`; GLTFLoader, OrbitControls y RoomEnvironment oficiales.
+- Visor con materiales PBR originales, entorno PMREM, luces de estudio, encuadre según límites del modelo, controles de pausa/restablecimiento, movimiento reducido, pausa por visibilidad, fallback SVG y liberación de recursos.
+- SHA-256 inicial/final idéntico para ambos GLB, PNG de referencia preexistente, index.html, js/main.js y js/theme.js. Los modelos continúan sin seguimiento; el PNG mantiene su modificación preexistente.
+- Verificaciones ejecutadas: `node --check js/hexasigil-preview.js`, `npm.cmd run build` y `git diff --check`, sin errores. Build no produjo diferencias en CSS compilado ni sprite.
+- Edge headless con software rendering: GLB cargado; render 3D inspeccionado a 1440 px. Medidas clientWidth/scrollWidth iguales a 390/390, 768/768 y 1440/1440. Botón pausa cambió a «Reanudar rotación»; emulación reduce deshabilitó autorrotación. No equivale a medir fluidez en GPU real ni a comprobar cada pausa visualmente.
+- Comprobación adicional: render 3D inspeccionado también a 390/768 px, con fallback oculto y sin overflow. Arrastre mediante eventos de mouse CDP cambió la orientación del modelo (captura lateral inspeccionada). Pérdida de contexto WebGL forzada mostró el SVG y deshabilitó los controles. Scroll táctil en hardware real, medición de fluidez, pausa al ocultar pestaña y fallo de descarga forzado siguen pendientes. Una ejecución registró un error de mensajería de extensión de Edge; no se certifica ausencia total de errores de navegador.
+- QA temporal externo: `%TEMP%/hexasigil-qa.mjs`, capturas `hexasigil-cdp-*.png` y perfil `hexasigil-qa-profile`. Servidor local de esta sesión: http://127.0.0.1:4186/hexasigil-preview.html. Para futuras sesiones: `npm.cmd run serve`, abrir `/hexasigil-preview.html` en la URL indicada por serve.
+- `npm audit --json` reportó 8 entradas (7 altas y 1 moderada) en la cadena existente Tailwind/PostCSS; sin entradas para Three.js. No se aplicaron actualizaciones automáticas.
+- Pendiente independiente: validación visual final de Tecnologías. No se ejecutaron correcciones de esa sección.
+
+## Fase 10 / Etapa 3 — Integración local de HexaSigil en el Hero — 2026-11-21
+
+- Rama conservada: `feature/hexasigil-3d`; sin commits, push ni publicación. Cambios locales preexistentes preservados.
+- Sustituido únicamente el visual del Hero por un visor progresivo con fallback SVG por tema, controles de autorrotación/pausa, restablecimiento y zoom limitado. Presentación compacta bajo el contenido profesional en móvil; barra en dos filas hasta 1023 px.
+- Inercia: ventana de muestras de 120 ms, límite 2,8 rad/s, fricción exponencial 1,65/s y atenuación gradual tras una pausa del arrastre. Eliminado el corte brusco de 100 ms; Fresnel moderadamente reforzado sobre MAT_MV_WEB sin reemplazar sus texturas ni duplicar geometría.
+- Carga diferida mediante IntersectionObserver e import dinámico; Three.js 0.180.0 local, con siete archivos de runtime/licencia generados en assets/vendor/three por scripts/build-three.mjs durante el build. No hay nuevas dependencias ni CDN. Se conserva una sola instancia WebGL.
+- Corregido un encuadre no válido durante cambios de layout: se ignoran observaciones de tamaño cero. Ciclo de render con máximo de un callback propio pendiente, pausa por pestaña/viewport, movimiento reducido y limpieza de recursos.
+- Comparación automatizada contra HEAD: hero-copy idéntico; secciones Proyectos, Acerca de mí, Tecnologías y Contacto idénticas. GLB y scripts principales conservados.
+- Edge 158 headless / SwiftShader: modelo cargado con MAT_MV_WEB, un canvas y una llamada de dibujo. Seis casos 390/768/1440 px × dark/light sin overflow horizontal; capturas del Hero inspeccionadas. No son mediciones de FPS ni pruebas de GPU física.
+- Botones: pausa cambia aria-pressed; zoom modifica distancia 4,8505 → 4,2178 → 4,8505 y restablece a 4,8505. Ambos límites deshabilitan sus respectivos botones. Autorrotación detenida en pestaña oculta (56 renders estables), reanudada al volver (63); reduce mantuvo el contador estable en 69 y permitió giro táctil manual.
+- Inercia reproducible: arrastre CDP liberó con 1,1535 rad/s y la cámara continuó girando al desacelerar. Impulso controlado de 2 rad/s: unos 56° en un segundo simulado, con velocidad restante 0,3841 rad/s. El tiempo simulado no es una medición de fluidez en hardware real.
+- Tacto emulado dentro del Hero: giro manual confirmado y desplazamiento vertical de página. Descarga del GLB bloqueada: fallback visible, controles deshabilitados, cero excepciones registradas en ese caso. Pagehide liberó una geometría, un material, cuatro texturas, controles, entorno y renderer; memoria registrada a cero.
+- Verificaciones estáticas y build ejecutados correctamente; aviso existente de caniuse-lite desactualizado conservado sin actualizar paquetes.
+- Teclado CDP con foco emulado y Enter: pausa/autorrotación alternó true → false → true en aria-pressed; zoom y restablecimiento recibieron foco y activación. Botones medidos con altura de 44 px, sin texto desbordado en la barra tablet corregida. Preferencia Sistema siguió dark → light en emulación sin modificar theme.js. Evidencia adicional: `%TEMP%/hexasigil-keyboard3-results.json`.
+- Evidencia y scripts temporales fuera del repositorio: `%TEMP%/hexasigil-hero3-results.json`, `%TEMP%/hexasigil-hero3-*.png`, `%TEMP%/hexasigil-hero3.mjs`, `%TEMP%/hexasigil-keyboard3.mjs`. QA sin enviar formularios.
+- Pendientes: sensación física con mouse/táctil y rendimiento en hardware real; navegadores distintos de Edge. La validación de Tecnologías permanece como pendiente independiente.
+
+## Fase 10 / Etapa 3.1 — Pulido de inercia y controles — 2026-11-21
+
+- Se redujo la fricción angular de 1,65/s a 1,05/s y se elevó el límite de velocidad de 2,8 a 3,2 rad/s. Se quitó la atenuación extra al soltar; la integración exponencial continúa usando delta time y conserva el ciclo único de render.
+- Controles del Hero: pausa/reanudación con icono y estado accesible, restablecer, acercar y alejar; estados hover, focus-visible, active y disabled. Botones de al menos 44 × 44 px.
+- `npm.cmd run build`, `node --check js/hexasigil-preview.js` y `git diff --check` ejecutados sin errores. El build conserva el aviso existente de caniuse-lite desactualizado.
+- Edge 158 headless/SwiftShader: arrastre CDP lento/rápido liberó con 0,057/0,130 rad/s y el modelo siguió moviéndose después de soltar. Integración controlada de 2 rad/s durante 60 pasos de 1/60 s dejó 0,700 rad/s. Esto comprueba el decaimiento matemático, no sensación en hardware real.
+- Teclado con Enter alternó pausa/reanudación y activó reset/zoom; pausa reflejó `aria-pressed` true → false → true. Seis combinaciones de 390/768/1440 px y tema claro/oscuro quedaron sin overflow. Sistema siguió dark/light según la preferencia emulada. Tacto y desplazamiento vertical emulados; no equivalen a prueba física.
+- Persisten pendientes: interacción y fluidez en dispositivo físico. Sin commit ni push.
+
+## Fase 10 / Etapa 3.2 — Diagnóstico de movimiento — 2026-11-21
+
+- Causa raíz reproducida: en Edge/Windows del entorno, al quitar overrides `matchMedia('(prefers-reduced-motion: reduce)').matches` da `true`. La etapa 3.1 había medido con `no-preference`, por lo que no representaba esta preferencia activa.
+- Con preferencia del sistema: modelo cargado, orientación estable por 3 s, autorrotación e inercia desactivadas, botón de giro deshabilitado (`aria-pressed=false`); arrastre manual cambió el azimut de 0 a -1,406 rad.
+- Con `no-preference`: se midió cambio de orientación en reposo; pausa detuvo los cambios y reanudar los reactivó. El módulo descargado sin caché fue `js/hexasigil-preview.js` del servidor local; SHA-256 servido y local coinciden (`13052cb5…26571a5`).
+- OrbitControls 0.180.0 registra `pointercancel` como fin de interacción; no se atribuyen estos síntomas a un bloqueo de ese evento. Sin cambios de código: forzar animación cuando el sistema pide movimiento reducido contradiría accesibilidad y el alcance aprobado.
+- Edge fue headless con SwiftShader; su rendimiento no representa GPU física. Los errores de consola capturados procedían de una extensión de filtrado (`chrome-extension://`), no del módulo del visor.
+
+## Fase 10 / Etapa 3.3 — Visor manual y controles móviles — 2026-11-21
+
+- Eliminada la autorrotación, el estado de pausa y sus listeners. La fricción definitiva de la inercia es `0.85/s`. En reposo, la orientación quedó igual a 0 durante 3 s y el renderer hizo un solo dibujo; sin movimiento reducido, el arrastre conserva inercia exponencial y luego se detiene. Con `prefers-reduced-motion`, se comprobó giro manual sin velocidad residual.
+- Escritorio: arrastre principal, rueda para zoom y solo restablecer visible. Rueda acercó distancia 4,8505 → 4,5609; restablecer volvió a 4,8505. Límites de distancia se calculan respecto al encuadre.
+- Móvil: OrbitControls `DOLLY_PAN` con `enablePan=false` para pellizco; botones +, − y restablecer visibles de 44 × 44 px. La secuencia táctil cruda de CDP no generó pointer events; eventos touch PointerEvent sintéticos en OrbitControls sí cambiaron distancia 4,8505 → 3,0316. El gesto físico queda pendiente. Scroll táctil emulado desplazó la página y no produjo overflow.
+- Con mouse emulado, botones zoom ocultos a 768/1440 y visibles a 390; `scrollWidth` coincidió con `clientWidth` en los tres anchos. Comprobación de consola en recarga limpia: cero `Runtime.exceptionThrown` durante 5 s; navegador Edge 158 headless/SwiftShader.
+- Pagehide liberó controles, renderer, entorno, una geometría, un material y cuatro texturas; memoria de geometrías/texturas quedó en cero. Sin recursos nuevos ni cambios de dependencia/GLB.
+- Build, sintaxis de `js/hexasigil-preview.js` y `git diff --check` completados sin errores. Build mantiene el aviso existente de `caniuse-lite` desactualizado.
