@@ -7,8 +7,6 @@ const host = document.getElementById('viewer');
 const fallback = document.getElementById('fallback');
 const status = document.getElementById('status');
 const reset = document.getElementById('reset');
-const zoomIn = document.getElementById('zoom-in');
-const zoomOut = document.getElementById('zoom-out');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, 1, .01, 100);
@@ -22,8 +20,10 @@ const offset = new THREE.Vector3();
 const lastAngles = new THREE.Vector2();
 const MAX_SPEED = 3.2;
 const FRICTION = 0.85;
+const AUTO_ROTATION_SPEED = 0.20;
+const AUTO_ROTATION_RAMP = 0.75;
 let dragging = false;
-let dragSamples = [], zoom = 1, fittedDistance = 4;
+let dragSamples = [], zoom = 1, fittedDistance = 4, autoRotationBlend = 0;
 
 function stopInertia() { angularVelocity.set(0, 0); }
 function trackDrag() {
@@ -41,14 +41,20 @@ function trackDrag() {
 }
 function advanceOrbit(delta) {
     if (dragging || motion.matches || !delta) return;
-    const decay = Math.exp(-FRICTION * delta);
     offset.copy(camera.position).sub(controls.target);
     orbit.setFromVector3(offset);
-    orbit.theta += angularVelocity.x * (1 - decay) / FRICTION;
-    orbit.phi += angularVelocity.y * (1 - decay) / FRICTION;
+    if (angularVelocity.lengthSq() > .000001) {
+        const decay = Math.exp(-FRICTION * delta);
+        orbit.theta += angularVelocity.x * (1 - decay) / FRICTION;
+        orbit.phi += angularVelocity.y * (1 - decay) / FRICTION;
+        angularVelocity.multiplyScalar(decay);
+        autoRotationBlend = 0;
+    } else {
+        stopInertia();
+        autoRotationBlend = Math.min(1, autoRotationBlend + delta / AUTO_ROTATION_RAMP);
+        orbit.theta += AUTO_ROTATION_SPEED * autoRotationBlend * delta;
+    }
     orbit.phi = THREE.MathUtils.clamp(orbit.phi, controls.minPolarAngle, controls.maxPolarAngle);
-    angularVelocity.x *= decay;
-    angularVelocity.y *= decay;
     if (Math.abs(angularVelocity.x) < .001) angularVelocity.x = 0;
     if (Math.abs(angularVelocity.y) < .001) angularVelocity.y = 0;
     camera.position.copy(controls.target).add(offset.setFromSpherical(orbit));
@@ -99,8 +105,6 @@ function fail(message) {
     fallback.hidden = false;
     if (renderer) renderer.domElement.hidden = true;
     reset.disabled = true;
-    if (zoomIn) zoomIn.disabled = true;
-    if (zoomOut) zoomOut.disabled = true;
     status.textContent = message + ' Se muestra el logo estático.';
 }
 function active() { return !disposed && !failed && model && visible && !document.hidden; }
@@ -114,27 +118,16 @@ function render(time = 0) {
     try { renderer.render(scene, camera); } catch { fail('No se pudo renderizar el modelo.'); return; }
     fallback.hidden = true;
     renderer.domElement.hidden = false;
-    if (!frame && !motion.matches && angularVelocity.lengthSq() > .000001) frame = requestAnimationFrame(render);
+    if (!frame && !motion.matches) frame = requestAnimationFrame(render);
 }
 function requestRender() { if (active() && !frame) frame = requestAnimationFrame(render); }
-function updateZoomButtons() {
-    if (zoomIn) zoomIn.disabled = !model || failed || zoom >= 1.6;
-    if (zoomOut) zoomOut.disabled = !model || failed || zoom <= .75;
-}
-function setZoom(value) {
-    zoom = THREE.MathUtils.clamp(value, .75, 1.6);
-    camera.position.sub(controls.target).normalize().multiplyScalar(fittedDistance / zoom).add(controls.target);
-    controls.update();
-    updateZoomButtons();
-    requestRender();
-}
 function resetView() {
     stopInertia();
+    autoRotationBlend = 0;
     zoom = 1;
     camera.position.set(0, 0, fittedDistance);
     controls.target.set(0, 0, 0);
     controls.update();
-    updateZoomButtons();
     requestRender();
 }
 function fit() {
@@ -158,7 +151,6 @@ function fit() {
     controls.target.set(0, 0, 0);
     controls.update();
     controls.saveState();
-    updateZoomButtons();
     requestRender();
 }
 function dispose() {
@@ -210,6 +202,7 @@ try {
     listen(controls, 'start', () => {
         dragging = true;
         stopInertia();
+        autoRotationBlend = 0;
         lastAngles.set(controls.getAzimuthalAngle(), controls.getPolarAngle());
         dragSamples = [{ time: performance.now(), theta: 0, phi: lastAngles.y }];
         requestRender();
@@ -223,12 +216,9 @@ try {
     listen(controls, 'change', () => {
         trackDrag();
         zoom = THREE.MathUtils.clamp(fittedDistance / controls.getDistance(), .75, 1.6);
-        updateZoomButtons();
         requestRender();
     });
     listen(reset, 'click', resetView);
-    if (zoomIn) listen(zoomIn, 'click', () => setZoom(zoom + .15));
-    if (zoomOut) listen(zoomOut, 'click', () => setZoom(zoom - .15));
     listen(renderer.domElement, 'pointercancel', stopInertia);
     listen(motion, 'change', () => { stopInertia(); halt(); requestRender(); });
     listen(document, 'visibilitychange', () => { halt(); requestRender(); });

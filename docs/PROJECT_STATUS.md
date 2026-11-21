@@ -1316,3 +1316,9 @@ de aprobación visual. No publicada.
 - Con mouse emulado, botones zoom ocultos a 768/1440 y visibles a 390; `scrollWidth` coincidió con `clientWidth` en los tres anchos. Comprobación de consola en recarga limpia: cero `Runtime.exceptionThrown` durante 5 s; navegador Edge 158 headless/SwiftShader.
 - Pagehide liberó controles, renderer, entorno, una geometría, un material y cuatro texturas; memoria de geometrías/texturas quedó en cero. Sin recursos nuevos ni cambios de dependencia/GLB.
 - Build, sintaxis de `js/hexasigil-preview.js` y `git diff --check` completados sin errores. Build mantiene el aviso existente de `caniuse-lite` desactualizado.
+
+## Fase 10.1 — Autorrotación inteligente y controles mínimos — 2026-11-21
+
+- HexaSigil incorpora autorrotación vertical discreta a `0.12 rad/s`, integrada en el único ciclo de render existente. Se detiene durante la interacción, la inercia conserva prioridad y el giro automático vuelve con una rampa de `0.75 s` cuando el impulso termina.
+- `prefers-reduced-motion` mantiene desactivadas tanto la autorrotación como la inercia, sin impedir el giro manual.
+- Se retiraron los botones de zoom `+` y `−`; permanecen rueda, pellizco y el único botón accesible para restablecer orientación y distancia.

@@ -443,7 +443,6 @@ h1, h2, h3, .font-heading {
 .hexasigil-stage [hidden] { display: none !important; }
 .hexasigil-controls { display: grid; grid-template-columns: 44px; justify-content: end; gap: .4rem; padding-top: .75rem; border-top: 1px solid var(--border); }
 .hexasigil-controls button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: 44px; min-height: 44px; padding: .5rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--bg-tertiary); color: var(--text-secondary); font-size: .75rem; font-weight: 600; transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .18s ease; }
-.hexasigil-mobile-control { display: none !important; }
 .hexasigil-control-icon { width: 1rem; height: 1rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hexasigil-controls button:hover:enabled { border-color: var(--accent-primary); background: color-mix(in srgb, var(--accent-primary) 9%, var(--bg-tertiary)); color: var(--accent-ink); }
 .hexasigil-controls button:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
@@ -455,11 +454,6 @@ h1, h2, h3, .font-heading {
     .hero-visual.hexasigil-panel { display: block; margin: 2rem auto 0; width: min(100%, 24rem); }
     .hexasigil-stage { aspect-ratio: 1.25; }
 }
-@media (max-width: 767px), (hover: none) and (pointer: coarse) {
-    .hexasigil-controls { grid-template-columns: repeat(3, 44px); }
-    .hexasigil-mobile-control { display: inline-flex !important; }
-}
-
 .instrument-frame {
     position: relative;
     display: grid;
