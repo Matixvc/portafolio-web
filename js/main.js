@@ -151,21 +151,31 @@
                 tech: ["React Native", "TypeScript", "Notificaciones"]
             },
             proj4: {
-                title: "Jefferson Motel — Recreación 3D",
-                badge: "Modelado 3D · En desarrollo",
-                description: "Recreación de una habitación del Jefferson Motel de GTA San Andreas, con trabajo de modelado, organización y optimización de un escenario 3D.",
-                role: "Modelado de escenarios, organización de activos y optimización como objetivo de desarrollo",
-                metrics: [],
-                repo: "",
+                title: "Jefferson Motel",
+                badge: "3D Environment & Technical Art · 2026",
+                description: "Recreación académica del interior de Jefferson Motel (referencia de GTA: San Andreas), desarrollada como proyecto universitario de Environment Art y Technical Art. Pipeline Blender → Unity URP con modelado de escenario, UV mapping, texture baking, niveles de detalle (LOD), iluminación horneada y oclusión. Recreación independiente, sin afiliación oficial con Rockstar Games.",
+                context: "Proyecto académico universitario · 2026",
+                repo: "https://github.com/Matixvc/Jefferson-Motel",
                 demo: "",
-                media: [],
-                features: [
-                    "Modelado 3D de escenario interior en Blender",
-                    "Organización de activos y jerarquía de escena",
-                    "Optimización de geometría como objetivo de desarrollo",
-                    "Integración prevista en Unity (pendiente de completar)"
+                youtube: "HfhlXWeZFMM",
+                media: [
+                    { src: "assets/projects/jefferson-motel/jefferson-motel-hero.webp", alt: "Habitación principal de Jefferson Motel", label: "Habitación principal" },
+                    { src: "assets/projects/jefferson-motel/jefferson-motel-habitacion-02.webp", alt: "Habitación secundaria de Jefferson Motel", label: "Habitación secundaria" },
+                    { src: "assets/projects/jefferson-motel/jefferson-motel-bano.webp", alt: "Baño de Jefferson Motel", label: "Baño" },
+                    { src: "assets/projects/jefferson-motel/jefferson-motel-distribucion.webp", alt: "Distribución y planta de Jefferson Motel", label: "Distribución" },
+                    { src: "assets/projects/jefferson-motel/jefferson-motel-assets.webp", alt: "Kit de mobiliario y props de Jefferson Motel", label: "Mobiliario y props" },
+                    { src: "assets/projects/jefferson-motel/jefferson-motel-wireframe.webp", alt: "Wireframe y topología de Jefferson Motel", label: "Wireframe" }
                 ],
-                tech: ["Blender", "Unity (prevista)", "Modelado 3D"]
+                features: [
+                    "Montaje de entorno interior y escena 3D en Blender",
+                    "UV mapping y texture baking de materiales",
+                    "Exportación de 68 mallas FBX y 18 grupos LOD",
+                    "Iluminación horneada (baked lighting) y datos de oclusión en Unity",
+                    "Implementación personal en Unity URP",
+                    "Documentación técnica de pipeline Blender → Unity"
+                ],
+                tech: ["Blender", "Unity URP", "UV Mapping", "Texture Baking", "Baked Lighting", "LOD", "Occlusion Culling"],
+                role: "Modelado de escenario, mobiliario y objetos con asistencia de IA. UV Mapping, Texture Baking e implementación en Unity URP realizados personalmente. Materiales de BlenderKit obtenidos legalmente."
             }
         };
 

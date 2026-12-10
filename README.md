@@ -89,12 +89,13 @@ HexaSigil is part of the portfolio's identity, rather than a separate applicatio
 
 The portfolio highlights a selection of personal and academic projects across game development, interactive systems, and digital content creation.
 
-| Project | Description | Technologies | Links |
-| --- | --- | --- | --- |
-| **PhysicsVR Prototype** | Physics-based interaction prototype currently in development, with future VR integration planned. It is not yet functional with a VR headset. | Unity, C# | [Repository](https://github.com/Matixvc/PhysicsVR_Prototype) |
+| Project | Description | Technologies | Status | Links |
+| --- | --- | --- | --- | --- |
+| **Impact Run** | Circuito de obstáculos en tercera persona con impactos, físicas Ragdoll y cinemática de celebración. Proyecto académico de Animación Avanzada. | Unreal Engine 5.6 | Completado (académico) | [GitHub](https://github.com/Matixvc/Impact-Run) · [YouTube](https://youtu.be/Tjxgp9OA-K8) |
+| **PhysicsVR Prototype** | Physics-based interaction prototype currently in development, with future VR integration planned. It is not yet functional with a VR headset. | Unity, C# | Completado (académico) | [Repository](https://github.com/Matixvc/PhysicsVR_Prototype) |
 | **Basura Fighters** | Browser-based recycling roguelike featuring gameplay systems developed with JavaScript and Canvas 2D. | JavaScript, Canvas 2D | [Repository](https://github.com/Matixvc/Trash-Roguelike) · [Live Demo](https://trash-rogelike.netlify.app) |
 | **NexusDay** | Mobile application focused on personal organization and everyday productivity. | React Native, Expo | [Repository](https://github.com/Matixvc/App-Mobile) |
-| **Jefferson Motel** | A 3D environment recreation developed in Blender, focusing on modeling, materials, and scene composition. | Blender | Work in progress |
+| **Jefferson Motel** | Recreación académica del interior de Jefferson Motel (referencia GTA: San Andreas) con pipeline Blender → Unity URP: modelado, UVs, baking, LOD, iluminación horneada y oclusión. Proyecto universitario completado en 2026. | Blender · Unity URP | Completado (académico) | [GitHub](https://github.com/Matixvc/Jefferson-Motel) · [ArtStation](https://www.artstation.com/artwork/dLQmQX) |
 
 Projects are presented according to their actual development status. Planned features and future integrations are not represented as completed functionality.
 

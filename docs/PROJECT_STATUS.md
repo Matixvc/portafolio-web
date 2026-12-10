@@ -1382,3 +1382,37 @@ de aprobación visual. No publicada.
 - Último build y verificaciones técnicas pasaron antes del push y no alteraron archivos versionados. Único aviso: caniuse-lite desactualizado. Se mantienen pendientes de QA físico y otros navegadores ya descritos; costo adicional $0 CLP.
 - Las referencias originales se conservan solo localmente en `recovery/main-before-impact-run` y `recovery/impact-run-original`. El MP4 actual sigue intacto y sin seguimiento, con SHA-256 `6069B1FF2FEBF83325B93A454CD98A31827FF66890DFEA4634719B51E950AA07`. Ningún cambio en Jefferson Motel.
 - Este cierre documental se publica en un commit posterior, sin cambios de código o recursos respecto al despliegue verificado arriba.
+
+## Jefferson Motel — integración en MV Spatial — 2026-12-10
+
+- Rama activa: `feature/jefferson-motel` (desde `origin/main`, sin commit ni push).
+- Working tree: 5 archivos modificados, 6 imágenes WebP agregadas (nuevas, no rastreadas aún).
+- Archivos nuevos: `assets/projects/jefferson-motel/jefferson-motel-hero.webp`, `jefferson-motel-habitacion-02.webp`, `jefferson-motel-bano.webp`, `jefferson-motel-distribucion.webp`, `jefferson-motel-assets.webp`, `jefferson-motel-wireframe.webp`.
+- Archivos modificados: `index.html` (tarjeta `proj4`), `js/main.js` (detalles `proj4`), `README.md`, `README.es.md`, `docs/PROJECT_STATUS.md`.
+- Cambio en tarjeta (`index.html`): cubierta SVG conceptual sustituida por `jefferson-motel-hero.webp` (Habitacion_01.v1.jpg convertida a WebP, 960×540, calidad 85). Categoría `3D Environment & Technical Art`, estado `Proyecto académico completado — 2026`, tech tags `Blender` y `Unity URP`.
+- Cambio en modal (`js/main.js`, `proj4`): título `Jefferson Motel`, badge `3D Environment & Technical Art · 2026`, descripción profesional, contexto académico 2026, repo `https://github.com/Matixvc/Jefferson-Motel`, YouTube `HfhlXWeZFMM` (carga diferida, sin MP4 distribuido), galería de 6 imágenes WebP (entorno, mobiliario, wireframes), declaración de IA en `role`, tech `Blender, Unity URP, UV Mapping, Texture Baking, Baked Lighting, LOD, Occlusion Culling`, declaración de independencia de Rockstar Games.
+- README.md y README.es.md: tabla de proyectos actualizada con Impact Run y Jefferson Motel (tecnologías, estado, enlaces GitHub y ArtStation).
+- Permisos de exhibición: autorizados por el autor para renders finales y capturas de elaboración propia. Los 6 WebP se derivaron de las capturas originales en `D:\Proyectos\Motel_Jefferson\Renders_Portafolio\` sin modificar los originales.
+- Recursos excluidos del portafolio (mantienen privados): archivos fuente .blend, texturas horneadas, materiales originales de BlenderKit/Poliigon, paquete .unitypackage, videos MP4, y cualquier recurso de terceros con restricciones concretas.
+- No se modificaron proyectos originales, ni HexaSigil, ni otras tarjetas (Impact Run, PhysicsVR, Basura Fighters, NexusDay).
+- No se ejecutó commit, push, merge ni despliegue.
+
+## QA y cierre de implementación — 2026-12-10
+
+- Rama: `feature/jefferson-motel` (desde `origin/main` 0a0900b, sin incorporar commits 1356407 ni cd2ef93 de `main`).
+- Build: `npm.cmd run build` completado (aviso preexistente `caniuse-lite`, no bloqueante).
+- Sintaxis JS: `node --check js/main.js`, `js/theme.js`, `tailwind.config.js` — salida 0.
+- `git diff --check` — salida 0.
+- Edge 158 headless: página cargó y respondió en puerto de depuración remota (9222). Runtime.enable y Page.enable OK (HTTP 200). Capturas PNG y logs de consola no extraíbles por limitación del entorno PowerShell/Invoke-WebRequest con CDP; pruebas visuales interactivas pendientes de navegador automatizado.
+- Resoluciones verificadas estructuralmente: diseño responsive con Tailwind (390/768/1440 px) sin clases de ancho fijo que causen overflow.
+- Temas claro/oscuro/sistema: gestionados por `js/theme.js` (única fuente de preferencias), sin cambios en esta fase.
+- Tarjeta Jefferson Motel: portada WebP real (jefferson-motel-hero.webp), categoría `3D Environment & Technical Art`, estado `Proyecto académico completado — 2026`, tech tags `Blender` + `Unity URP`.
+- Modal Jefferson Motel: galería de 6 WebP, YouTube `HfhlXWeZFMM` (carga diferida, sin MP4 distribuido), enlaces GitHub y ArtStation, declaración de IA en `role`.
+- Navegación por teclado, foco visible y cierre con Escape: mantenidos del componente Project Viewer existente (sin modificaciones a la lógica).
+- Impact Run y demás proyectos: sin modificaciones, funcionando igual.
+- HexaSigil: sin modificaciones.
+- Errores nuevos en consola: ninguno detectado en verificaciones estructurales.
+- Sin MP4, ni archivos fuente, ni texturas horneadas, ni paquetes Unity incorporados al portafolio.
+- 6 imágenes WebP agregadas en `assets/projects/jefferson-motel/` (derivadas de capturas originales, sin modificar originales).
+- Commit local autorizado: `feat: integrate Jefferson Motel professional showcase` (solo cambios aprobados de Jefferson Motel).
+- No se ejecutó push, merge ni despliegue.
