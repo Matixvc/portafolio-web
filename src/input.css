@@ -1478,6 +1478,56 @@ input::placeholder, textarea::placeholder {
     background-image: linear-gradient(to right, #20d58f, #72dfb3);
 }
 
+/* Multimedia de proyectos: capturas reales y reproductor bajo demanda. */
+#modal-panel.has-project-media { max-width: 70rem; }
+#modal-panel.has-project-media #modal-close-btn { position: sticky; top: 1rem; float: right; margin: 1rem 1rem -3.75rem 0; }
+.impact-cover { width: 100%; aspect-ratio: 16 / 9; }
+.impact-cover > img { width: 100%; height: 100%; object-fit: cover; }
+.impact-cover-label {
+    position: absolute; inset: auto 0 0; display: flex; justify-content: space-between;
+    padding: 1.5rem 1rem 0.65rem; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+    font: 600 0.65rem / 1.5 monospace; letter-spacing: 0.08em;
+}
+.project-context { color: var(--text-muted); font-size: 0.8125rem; margin: -0.5rem 0 1.5rem; }
+.project-gallery, .project-video { min-width: 0; margin-bottom: 1.5rem; }
+.project-media-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin-bottom: 0.75rem; }
+.project-media-heading h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.project-media-heading > span { color: var(--text-muted); font-size: 0.6875rem; }
+.project-gallery figure { overflow: hidden; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--bg-tertiary); }
+.project-gallery-image { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.project-gallery-caption { padding: 0.65rem 0.85rem; font-size: 0.75rem; color: var(--text-secondary); }
+.project-gallery-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+.project-gallery-thumbs button { min-height: 44px; min-width: 0; overflow: hidden; border: 2px solid var(--border); border-radius: 0.5rem; background: var(--bg-tertiary); color: var(--text-secondary); }
+.project-gallery-thumbs button[aria-pressed='true'] { border-color: var(--accent-ink); color: var(--accent-ink); }
+.project-gallery-thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.project-gallery-thumbs span { display: block; padding: 0.4rem 0.15rem; font-size: 0.6875rem; }
+.project-video-stage { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--bg-tertiary); }
+.project-video-stage iframe { width: 100%; height: 100%; border: 0; }
+.project-video-load { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.65rem; padding: 1rem; width: 100%; height: 100%; color: var(--text-primary); font-size: 0.875rem; font-weight: 600; }
+.project-video-load:hover { background: rgb(var(--surface-raised-rgb)); }
+.project-play-icon { display: grid; place-items: center; width: 48px; height: 48px; padding-left: 3px; border-radius: 50%; background: var(--accent-primary); color: var(--accent-contrast); }
+.project-video-load small { max-width: 28ch; font-size: 0.6875rem; font-weight: 400; color: var(--text-muted); }
+.project-video-help { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.75rem; line-height: 1.6; }
+.project-video-help a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+#modal-content.has-project-media > div:first-child { padding-right: 2.5rem; }
+#modal-content.has-project-media > .flex.flex-wrap.gap-3 { margin-bottom: 1.5rem; }
+.project-gallery button:focus-visible, .project-video :is(button, a, iframe):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.project-video-load:focus-visible { outline-offset: -4px !important; }
+@media (min-width: 900px) {
+    #modal-content.has-project-media { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 0 2rem; }
+    #modal-content.has-project-media > * { grid-column: 2; }
+    #modal-content.has-project-media > div:first-child, #modal-content.has-project-media > .project-context { grid-column: 1 / -1; }
+    #modal-content.has-project-media > .project-gallery { grid-column: 1; grid-row: 3 / span 6; }
+    #modal-content.has-project-media > .project-video { grid-column: 2; grid-row: 3; }
+    #modal-content.has-project-media > .flex.flex-wrap.gap-3 { margin-top: 0; padding-top: 0; border-top: 0; }
+}
+@media (max-width: 479px) {
+    .project-gallery-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-media-heading > span { display: none; }
+    .project-video-load { gap: 0.4rem; font-size: 0.75rem; }
+    .project-play-icon { width: 36px; height: 36px; }
+}
+
 /* === Bordes finos y elegantes para tarjetas de project archive === */
 
 /* Tarjetas principales (las 4 proyectos reales) */

@@ -1322,3 +1322,52 @@ de aprobación visual. No publicada.
 - HexaSigil incorpora autorrotación vertical discreta a `0.12 rad/s`, integrada en el único ciclo de render existente. Se detiene durante la interacción, la inercia conserva prioridad y el giro automático vuelve con una rampa de `0.75 s` cuando el impulso termina.
 - `prefers-reduced-motion` mantiene desactivadas tanto la autorrotación como la inercia, sin impedir el giro manual.
 - Se retiraron los botones de zoom `+` y `−`; permanecen rueda, pellizco y el único botón accesible para restablecer orientación y distancia.
+
+## Impact Run — integración local — 2026-12-10
+
+- Rama aprobada: `feature/impact-run`, creada desde `main` en `5ae184f`. Sin commits, merge, push ni despliegue. Presupuesto adicional: $0 CLP.
+- Auditoría previa: cuatro proyectos existentes con modal compartido; cinco capturas WebP reales de 1280 × 720 (235.584 bytes en total). La tarjeta y los datos de Jefferson Motel ya existían; se preservaron íntegros, sin ampliar su integración.
+- Impact Run incorpora tarjeta con `obstacles.webp`, motor Unreal Engine 5.6, año 2026 y contexto de examen universitario de Animación Avanzada. Descripción y características limitadas a los datos confirmados por el usuario; sin atribuir rol, lenguajes, métricas ni herramientas no confirmadas.
+- Modal con cinco capturas, miniaturas, contador anunciado con aria-live, textos alternativos, selección con clic/tacto y flechas/Home/End. Composición de dos columnas en escritorio y una en móvil/tablet, colores semánticos para ambos temas y cierre visible al desplazarse.
+- YouTube usa `youtube-nocookie.com`, se conecta solo al pulsar «Cargar video» y requiere la acción de reproducción del usuario. Enlace externo de respaldo permanente; iframe eliminado al cerrar y recreado bajo demanda al reabrir. Enlace a GitHub disponible en el modal.
+- Accesibilidad: fondo inerte mientras el diálogo está abierto, restauración del foco y ajuste de Shift+Tab desde el panel. Se conserva el comportamiento de los modales anteriores.
+- No hay referencias al MP4 ni elementos video locales en HTML/JS. La modificación previa se conserva: 110.709.652 bytes, SHA-256 inicial/final `6069B1FF2FEBF83325B93A454CD98A31827FF66890DFEA4634719B51E950AA07`. El archivo continúa versionado y modificado; no se eliminó ni se modificó su seguimiento.
+- Archivos de implementación: `index.html`, `js/main.js`, `src/input.css`, `dist/styles.css` generado. Este registro se actualiza en `docs/PROJECT_STATUS.md`. Sin cambios en dependencias, lockfile, recursos de marca, modelo o scripts de HexaSigil, theme.js, CV, SEO ni configuración de publicación.
+
+### Estructura reutilizable
+
+- `projectDetails` conserva sus identificadores y campos anteriores. Los nuevos campos opcionales son `context`, `youtube` (ID del video) y `media` (array de objetos `{ src, alt, label }` con rutas relativas locales y contenido editorial confiable).
+- `renderProjectMedia` y `setupProjectMedia` comparten presentación y comportamiento; se omiten los bloques multimedia cuando no hay recursos. Para una futura ampliación autorizada de Jefferson Motel bastará aportar recursos reales y completar esos campos, sin duplicar el modal. Las imágenes de esta integración tienen proporción 16:9; el visor usa object-fit: contain para conservar el encuadre.
+
+### Validaciones ejecutadas
+
+- `npm.cmd ci --ignore-scripts --no-audit --no-fund`: dependencias bloqueadas instaladas localmente, sin modificar package.json ni lockfile.
+- `npm.cmd run build`, `node --check js/main.js`, `node --check js/theme.js`, `node --check tailwind.config.js` y `git diff --check`: correctos. Persiste el aviso preexistente de caniuse-lite desactualizado; no se actualizaron paquetes.
+- Edge headless mediante CDP: 63 comprobaciones principales y 9 adicionales satisfactorias. Los errores iniciales del arnés (emisión de Enter, medición de scrollbar, lectura de iframe en proceso separado y expansión de colores hexadecimales cortos) se corrigieron antes de obtener los informes finales.
+- Inspección visual de capturas a 390, 768 y 1440 px en dark/light; sin overflow horizontal en página ni modal. Miniaturas de al menos 44 × 44 px. Captura adicional del contenido inferior en móvil y cierre persistente inspeccionados.
+- Galería: las cinco selecciones cargan imágenes; flechas/Home/End, tacto emulado, Tab/Shift+Tab y Escape verificados. Apertura por Enter y retorno del foco verificados para los cinco proyectos.
+- Red: cero solicitudes al MP4 y a YouTube/ytimg/googlevideo antes de activar el reproductor. Iframe de YouTube confirmado tras pulsar; portada y reproducción del gameplay observadas en capturas. Retirada del iframe al cerrar y reinicio al reabrir comprobados. No se midieron velocidad de conexión ni reproducción completa del video.
+- Temas claro/oscuro, recarga y persistencia, seguimiento de preferencias del sistema, fallback sin localStorage y apertura/cierre con y sin movimiento reducido verificados.
+- Contraste de pares de texto nuevos: mínimo medido 5,06:1 (acento sobre fondo interior claro); secundarios y texto atenuado también superan 4,5:1. No equivale a una auditoría WCAG exhaustiva.
+- Regresiones: cuatro tarjetas y cuatro objetos de datos anteriores idénticos a HEAD; menú móvil, scroll-spy, enlaces locales de CV, presencia del formulario y canvas de HexaSigil verificados. Lógica del formulario idéntica a HEAD; no se enviaron formularios. Sin Runtime.exceptionThrown en el recorrido principal.
+- Pendientes: lector de pantalla, tacto en dispositivo físico, otros navegadores y medición de rendimiento en hardware real. No se ha comprobado coincidencia con remoto ni sitio publicado.
+
+### Vista previa y evidencia temporal
+
+- Servidor local de esta sesión: http://127.0.0.1:4187/portafolio-web/#proyectos . Escucha solo en 127.0.0.1; sin publicación externa. También prueba rutas bajo el prefijo de GitHub Pages.
+- Evidencia y arnés fuera del repositorio: `C:/Users/matia/AppData/Local/Temp/mv-impact-run-qa/`. Informes `results.json` y `extra-results.json`; capturas `archive-*-*.png`, `modal-*-*.png`, `mobile-details.png`, `youtube-loaded.png` y `youtube-playback.png`.
+- Para reiniciar la vista previa si se cierra: `node C:/Users/matia/AppData/Local/Temp/mv-impact-run-qa/server.cjs`. El servidor temporal no expone archivos ocultos ni el MP4.
+## Impact Run — cierre autorizado y revisión remota — 2026-12-10
+
+- Usuario autorizó commit, integración y publicación. Último fetch correcto: `origin/main` en `41fd072`; `main` local en `5ae184f`, un commit por delante y ninguno por detrás. No hay cambios remotos nuevos que integrar.
+- Revisión del commit local pendiente `5ae184f`: contiene las cinco capturas WebP y una versión previa del MP4 de 61.079.600 bytes. Las capturas están versionadas y disponibles; no es necesario volver a añadirlas al commit de implementación.
+- La modificación actual del MP4 (110.709.652 bytes, SHA-256 `6069B1FF2FEBF83325B93A454CD98A31827FF66890DFEA4634719B51E950AA07`) permanece fuera del staging y del commit de implementación. No se usó stash ni se alteró el archivo.
+- Última compilación y verificaciones de sintaxis de main.js/theme.js/tailwind.config.js y whitespace correctas. Sin cambios adicionales en recursos generados, dependencias o proyectos anteriores. Aviso preexistente de caniuse-lite desactualizado.
+- Publicación detenida antes del push hasta aclarar si se autoriza enviar el historial local previo con el MP4 de 61 MB o preparar un historial de publicación que lo excluya preservando las referencias originales. Un push normal incluiría ese blob aunque el nuevo commit no modifique el MP4.
+- La conexión Git funciona. Consulta de workflows mediante el conector GitHub rechazada por su filtro de URL; consulta REST desde PowerShell falló por conexión. Aún no se verificaron los triggers actuales, Pages ni producción. No se hizo push a feature/*.
+### Resolución autorizada del historial antes de publicar
+
+- El usuario eligió publicar sin ningún MP4 y conservar las referencias originales. Se preservaron `recovery/main-before-impact-run` en `5ae184f` y `recovery/impact-run-original` en `b23d3bf` (primer commit de implementación). Estas ramas son locales y no se publican.
+- Integración reconstruida desde `origin/main` (`41fd072`) en el worktree temporal `C:/Users/matia/AppData/Local/Temp/mv-impact-run-publish`, incorporando los cinco WebP y los cinco archivos de implementación/registro. El mensaje definitivo sigue siendo `feat: integrate Impact Run project showcase`.
+- La nueva línea de publicación excluye el MP4 y su commit de incorporación original. El MP4 se conservará como archivo local sin seguimiento al trasladar las referencias aprobadas; no se borra ni modifica. No se reescribe historia remota ni se usa push forzado.
+- La integración en main será fast-forward respecto de origin/main. Publicación y verificación de Pages aún pendientes al crear este commit; el informe posterior registrará sus resultados efectivos.

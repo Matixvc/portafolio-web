@@ -77,6 +77,28 @@
         //   demo    -> URL de una build jugable / video (string)
         // ---------------------------------------------------------------------
         const projectDetails = {
+            'impact-run': {
+                title: "Impact Run",
+                badge: "Unreal Engine 5.6 · 2026",
+                description: "Un circuito de obstáculos en tercera persona que conecta gameplay, respuesta física a los impactos y una cinemática de celebración al completar el recorrido.",
+                context: "Examen universitario de Animación Avanzada · 2026",
+                repo: "https://github.com/Matixvc/Impact-Run",
+                youtube: "Tjxgp9OA-K8",
+                media: [
+                    { src: "assets/projects/impact-run/obstacles.webp", alt: "Personaje frente a las barreras rojas del circuito", label: "Obstáculos" },
+                    { src: "assets/projects/impact-run/gameplay.webp", alt: "Personaje corriendo en tercera persona por las plataformas", label: "Gameplay" },
+                    { src: "assets/projects/impact-run/ragdoll.webp", alt: "Personaje caído junto a una barrera roja tras un impacto", label: "Ragdoll" },
+                    { src: "assets/projects/impact-run/cinematic.webp", alt: "Primer plano del personaje con los brazos levantados en la cinemática final", label: "Cinemática" },
+                    { src: "assets/projects/impact-run/victory.webp", alt: "Personaje al final del circuito durante la celebración", label: "Celebración" }
+                ],
+                features: [
+                    "Gameplay en tercera persona en un circuito de obstáculos",
+                    "Detección de impactos peligrosos y muerte mediante físicas Ragdoll",
+                    "Reaparición automática tres segundos después de morir",
+                    "Cinemática final con cámaras y animaciones de celebración"
+                ],
+                tech: ["Unreal Engine 5.6", "Físicas Ragdoll", "Animación", "Cámaras"]
+            },
             proj1: {
                 title: "Physics VR Prototype — Agarre y Lanzamiento",
                 badge: "Físicas 3D · En desarrollo",
@@ -151,9 +173,69 @@
         const modalPanel = document.getElementById('modal-panel');
         const modalContent = document.getElementById('modal-content');
         const modalCloseBtn = document.getElementById('modal-close-btn');
-        const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])';
+        const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea, select, iframe, [tabindex]:not([tabindex="-1"])';
         let lastFocusedElement = null;
         let modalCloseTimer = null;
+
+        // Campos opcionales reutilizables: media [{src, alt, label}], youtube (ID), context.
+        function renderProjectMedia(data) {
+            const gallery = data.media?.length ? `
+                <section class="project-gallery" aria-label="Capturas de ${data.title}">
+                    <div class="project-media-heading"><h4>Capturas del proyecto</h4><span>Galería interactiva</span></div>
+                    <figure>
+                        <img id="project-gallery-image" class="project-gallery-image" src="${data.media[0].src}" alt="${data.media[0].alt}" width="1280" height="720" decoding="async">
+                        <figcaption class="project-gallery-caption" aria-live="polite" aria-atomic="true">1 / ${data.media.length} · ${data.media[0].label}</figcaption>
+                    </figure>
+                    <div class="project-gallery-thumbs" role="group" aria-label="Seleccionar captura">
+                        ${data.media.map((item, i) => `<button type="button" data-slide="${i}" aria-pressed="${i === 0}" aria-controls="project-gallery-image" aria-label="Ver captura ${i + 1}: ${item.label}"><img src="${item.src}" alt="" width="1280" height="720" loading="lazy" decoding="async"><span>${item.label}</span></button>`).join('')}
+                    </div>
+                </section>` : '';
+            const video = data.youtube ? `
+                <section class="project-video" aria-label="Gameplay en video">
+                    <div class="project-media-heading"><h4>Gameplay en video</h4><span>YouTube</span></div>
+                    <div class="project-video-stage">
+                        <button type="button" class="project-video-load"><span class="project-play-icon" aria-hidden="true">▶</span><span>Cargar video de ${data.title}</span><small>El reproductor de YouTube se conecta solo al pulsar.</small></button>
+                    </div>
+                    <p class="project-video-help">Si el reproductor no está disponible, <a href="https://youtu.be/${data.youtube}" target="_blank" rel="noopener noreferrer">ver en YouTube ↗</a>.</p>
+                </section>` : '';
+            return gallery + video;
+        }
+
+        function setupProjectMedia(data) {
+            const buttons = Array.from(modalContent.querySelectorAll('[data-slide]'));
+            function selectSlide(index) {
+                const item = data.media[index];
+                const img = modalContent.querySelector('.project-gallery-image');
+                img.src = item.src;
+                img.alt = item.alt;
+                modalContent.querySelector('.project-gallery-caption').textContent = `${index + 1} / ${data.media.length} · ${item.label}`;
+                buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+            }
+            buttons.forEach((button, index) => {
+                button.addEventListener('click', () => selectSlide(index));
+                button.addEventListener('keydown', (event) => {
+                    let next;
+                    if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+                    if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+                    if (event.key === 'Home') next = 0;
+                    if (event.key === 'End') next = buttons.length - 1;
+                    if (next === undefined) return;
+                    event.preventDefault();
+                    selectSlide(next);
+                    buttons[next].focus({ preventScroll: true });
+                });
+            });
+            modalContent.querySelector('.project-video-load')?.addEventListener('click', () => {
+                const frame = document.createElement('iframe');
+                frame.src = `https://www.youtube-nocookie.com/embed/${data.youtube}?rel=0`;
+                frame.title = `Gameplay de ${data.title} en YouTube`;
+                frame.allow = 'encrypted-media; fullscreen; picture-in-picture';
+                frame.allowFullscreen = true;
+                frame.referrerPolicy = 'strict-origin-when-cross-origin';
+                modalContent.querySelector('.project-video-stage').replaceChildren(frame);
+                frame.focus();
+            }, { once: true });
+        }
 
         // Mantiene el foco dentro del dialogo mientras esta abierto (focus trap)
         function trapFocus(event) {
@@ -171,7 +253,7 @@
             const first = focusables[0];
             const last = focusables[focusables.length - 1];
 
-            if (event.shiftKey && document.activeElement === first) {
+            if (event.shiftKey && (document.activeElement === first || document.activeElement === modalPanel)) {
                 event.preventDefault();
                 last.focus();
             } else if (!event.shiftKey && document.activeElement === last) {
@@ -227,6 +309,9 @@
                     <p class="text-secondary text-sm leading-relaxed">${data.description}</p>
                 </div>
 
+                ${data.context ? `<p class="project-context">${data.context}</p>` : ''}
+                ${renderProjectMedia(data)}
+
                 <!-- Acciones principales -->
                 ${linksBlock}
 
@@ -246,17 +331,11 @@
                 </ul>
                 ${metricsBlock}
 
-                <!-- Área multimedia inferior: reservada para recursos reales futuros -->
-                ${data.media && data.media.length > 0 ? `
-                <div class="project-viewer-header relative overflow-hidden bg-cardBorder rounded-xl mb-6 max-h-32 md:max-h-40">
-                    <!-- TODO: sustituir por captura real del proyecto -->
-                    <div class="absolute inset-0 flex items-center justify-center p-4">
-                        <svg class="w-16 h-16 text-muted" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 2.828L11.828 15H17a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2.586l1.293-1.293a2 2 0 012.828-2.828L19.586 8a2 2 0 01-2.828 2.828L13.172 15H7.414z"/></svg>
-                    </div>
-                </div>
-                ` : ''}
             `;
 
+            setupProjectMedia(data);
+            modalContent.classList.toggle('has-project-media', Boolean(data.media?.length));
+            modalPanel.classList.toggle('has-project-media', Boolean(data.media?.length));
             modal.setAttribute('aria-label', 'Detalles del proyecto: ' + data.title);
             if (modalCloseTimer) {
                 clearTimeout(modalCloseTimer);
@@ -265,6 +344,12 @@
             modal.classList.remove('hidden');
             modal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
+            Array.from(document.body.children).forEach((element) => {
+                if (element !== modal && !element.inert) {
+                    element.inert = true;
+                    element.dataset.projectModalInert = '';
+                }
+            });
 
             // Fade + scale: .is-open va al overlay Y al panel tras dos cuadros
             // (si solo la recibe el overlay, el panel queda en opacity:0 y
@@ -289,6 +374,11 @@
             modalPanel.classList.remove('is-open');
             modal.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
+            modalContent.querySelectorAll('iframe').forEach((frame) => frame.remove());
+            document.querySelectorAll('[data-project-modal-inert]').forEach((element) => {
+                element.inert = false;
+                delete element.dataset.projectModalInert;
+            });
 
             modal.removeEventListener('keydown', trapFocus);
             document.removeEventListener('keydown', onModalKeydown);
