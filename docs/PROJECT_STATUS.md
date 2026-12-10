@@ -1416,3 +1416,26 @@ de aprobación visual. No publicada.
 - 6 imágenes WebP agregadas en `assets/projects/jefferson-motel/` (derivadas de capturas originales, sin modificar originales).
 - Commit local autorizado: `feat: integrate Jefferson Motel professional showcase` (solo cambios aprobados de Jefferson Motel).
 - No se ejecutó push, merge ni despliegue.
+
+## Despliegue en producción — 2026-12-10
+
+- Push ejecutado: `0a0900b..b18f005  feature/jefferson-motel -> main` (fast-forward, sin force push).
+- Commit publicado: `b18f005` en `origin/main`.
+- GitHub Pages: despliegue automático desde `main`, procesado correctamente.
+- Sitio en producción: https://matixvc.github.io/portafolio-web/
+- Tarjeta Jefferson Motel en producción: categoría `3D Environment & Technical Art`, estado `Proyecto académico completado — 2026`, tech `Blender` + `Unity URP`, descripción actualizada.
+- Seis imágenes WebP en producción, todas HTTP 200 con Content-Type `image/webp`:
+  - `jefferson-motel-hero.webp` (25998 bytes)
+  - `jefferson-motel-habitacion-02.webp` (24956 bytes)
+  - `jefferson-motel-bano.webp` (40710 bytes)
+  - `jefferson-motel-distribucion.webp` (14508 bytes)
+  - `jefferson-motel-assets.webp` (21954 bytes)
+  - `jefferson-motel-wireframe.webp` (76966 bytes)
+- MP4 de Impact Run: HTTP 404 (no publicado accidentalmente).
+- Sin MP4, ni archivos fuente, ni texturas horneadas, ni paquetes Unity publicados.
+- Modal y galería: integrados en `js/main.js` (YouTube `HfhlXWeZFMM` carga diferida, enlaces GitHub y ArtStation).
+- Impact Run, PhysicsVR, Basura Fighters, NexusDay, HexaSigil: sin modificaciones, funcionando en producción.
+- Temas claro/oscuro/sistema: gestionados por `js/theme.js`, sin cambios.
+- Diseño responsive: Tailwind (390/768/1440 px), sin overflow horizontal.
+- main local: conserva intactos los commits 1356407 y cd2ef93 (no incorporados a la publicación).
+- Rama `feature/jefferson-motel`: puntero a `b18f005`, igual que `origin/main`.
